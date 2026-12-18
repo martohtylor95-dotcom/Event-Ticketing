@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify | Event Ticketing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2>Eventify<span>.</span></h2>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#events">Explore Events</a>
+            <a href="#tickets">My Tickets</a>
+            <a href="#dashboard">Dashboard</a>
+        </div>
+
+        <button class="login-btn" onclick="showLogin()">
+            Login
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR NEXT EXPERIENCE STARTS HERE</p>
+        <h1>Discover Events.<br>
+            Create Memories.</h1>
+        <p>Find amazing events and book your tickets easily.</p>
+
+        <a href="#events" class="explore-btn">Explore Events</a>
+    </div>
+</section>
+
+<section class="events section" id="events">
+    <div class="section-heading">
+        <div>
+            <p class="tagline">FIND YOUR EXPERIENCE</p>
+            <h2>Upcoming Events</h2>
+        </div>
+
+        <input type="text" id="search"
+        placeholder="Search events..." oninput="searchEvents()">
+    </div>
+
+    <div class="categories">
+        <button onclick="filterEvents('All')">All</button>
+        <button onclick="filterEvents('Music')">Music</button>
+        <button onclick="filterEvents('Technology')">Technology</button>
+        <button onclick="filterEvents('Business')">Business</button>
+    </div>
+
+    <div class="event-list" id="event-list"></div>
+</section>
+
+<section class="tickets section" id="tickets">
+    <p class="tagline">YOUR BOOKINGS</p>
+    <h2>My Tickets</h2>
+    <div id="ticket-list">
+        <p>No tickets booked yet.</p>
+    </div>
+</section>
+
+<section class="dashboard section" id="dashboard">
+    <p class="tagline">ORGANISER OVERVIEW</p>
+    <h2>Event Dashboard</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="sold">0</h3>
+            <p>Tickets Sold</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="remaining">0</h3>
+            <p>Tickets Remaining</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="revenue">KES 0</h3>
+            <p>Revenue (Demo)</p>
+        </div>
+    </div>
+
+    <h3 class="check-title">Ticket Verification</h3>
+
+    <div class="check-box">
+        <input type="text" id="ticket-code"
+        placeholder="Enter ticket code">
+
+        <button onclick="verifyTicket()">Verify Ticket</button>
+        <p id="verification-result"></p>
+    </div>
+</section>
+
+<footer>
+    <h2>Eventify<span>.</span></h2>
+    <p>Discover. Book. Experience.</p>
+    <p>© 2026 Eventify. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="login-modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeLogin()">×</button>
+        <h2>Welcome Back</h2>
+        <p>Login interface demonstration</p>
+        <input type="email" placeholder="Email address">
+        <input type="password" placeholder="Password">
+        <button onclick="demoLogin()">Login</button>
+        <p id="login-message"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
